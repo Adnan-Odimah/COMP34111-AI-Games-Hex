@@ -10,7 +10,14 @@ from src.Board import Board
 from src.Colour import Colour
 from src.Move import Move
 
+from .graph_input import CELLS, SWAP_ACTION, encode_position
 from .replay import ReplayPosition, replay_game
+
+
+FORCED_OPENING_TURNS = (1, 3)
+FORCED_OPENING_MARKER = "# graphara_forced_opening_turns=1,3"
+RANDOM_OPENING_TURNS = 3
+OPENING_POLICY_PREFIX = "# graphara_opening_policy="
 
 
 # Hex.py writes the comma inside a move such as RED(x=5, y=2) unquoted.
@@ -82,6 +89,28 @@ def replay_log(text: str) -> list[ReplayPosition]:
         raise ValueError("The final move did not complete a winning path")
 
     return positions
+
+
+def opening_policy_actions(text: str, positions: list[ReplayPosition]) -> dict[int, int]:
+    """Read and validate MoHex's policy targets for the three random opening turns."""
+    header = text.partition("\n")[0]
+    if not header.startswith(OPENING_POLICY_PREFIX):
+        return {}
+    actions = header.removeprefix(OPENING_POLICY_PREFIX).split(",")
+    if len(actions) != RANDOM_OPENING_TURNS or len(positions) < RANDOM_OPENING_TURNS:
+        raise ValueError("Expected exactly three opening policy targets")
+
+    policy = {}
+    for position, raw_action in zip(positions[:RANDOM_OPENING_TURNS], actions, strict=True):
+        action = int(raw_action)
+        features, _, _ = encode_position(position)
+        legal = (0 <= action < CELLS and features[action] == 0) or (
+            action == SWAP_ACTION and features[-1] == 1
+        )
+        if not legal:
+            raise ValueError(f"Illegal opening policy target for turn {position.turn}: {action}")
+        policy[position.turn] = action
+    return policy
 
 
 def main() -> None:
