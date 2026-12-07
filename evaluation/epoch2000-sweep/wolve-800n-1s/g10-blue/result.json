@@ -1,0 +1,265 @@
+{
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "94f68f0286bc9565114d03b091bb18f5ffbc2a8bdc90bd9abb788907c767a635",
+  "opponent_name": "wolve",
+  "opening": 75,
+  "opening_notation": "g10",
+  "graphara_seat": "blue",
+  "swap_enabled": true,
+  "seed": 341185,
+  "graphara_nodes_cap": 800,
+  "graphara_time_ms": 0,
+  "mohex_games_cap": null,
+  "moves": [
+    {
+      "colour": "red",
+      "cell": 75,
+      "actor": "forced"
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 804,
+      "value_without_swap": -0.118032,
+      "action": "swap"
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 20
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 49
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 28
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 803,
+      "cell": 37
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 16
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 25
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 4
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 804,
+      "cell": 13
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 24
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 802,
+      "cell": 14
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 91
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 90
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 69
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 70
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 59
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 803,
+      "cell": 60
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 48
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 801,
+      "cell": 38
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 82
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 80
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 36
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 803,
+      "cell": 26
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 111
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 101
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 112
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 102
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 113
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 103
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 114
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 806,
+      "cell": 104
+    },
+    {
+      "actor": "wolve",
+      "colour": "blue",
+      "cell": 61
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1,
+      "cell": 115
+    }
+  ],
+  "wolve_time": 1.0,
+  "swapped_by": "graphara",
+  "final_filled_board": {
+    "red": [
+      1,
+      2,
+      7,
+      8,
+      12,
+      13,
+      14,
+      25,
+      26,
+      27,
+      37,
+      38,
+      49,
+      60,
+      70,
+      75,
+      80,
+      90,
+      101,
+      102,
+      103,
+      104,
+      115
+    ],
+    "blue": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      15,
+      16,
+      17,
+      20,
+      21,
+      24,
+      28,
+      36,
+      48,
+      59,
+      61,
+      69,
+      81,
+      82,
+      91,
+      92,
+      111,
+      112,
+      113,
+      114
+    ]
+  },
+  "winner_colour": "red",
+  "winner": "graphara",
+  "seconds": 80.04
+}

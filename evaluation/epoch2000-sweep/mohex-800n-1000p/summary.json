@@ -1,0 +1,16 @@
+{
+  "pairs": 6,
+  "games": 12,
+  "graphara_wins": 6,
+  "graphara_win_rate": 0.5,
+  "opponent": "mohex",
+  "graphara_nodes_cap": 800,
+  "swap_enabled": true,
+  "swaps": {
+    "graphara": 4,
+    "mohex": 5
+  },
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "152c2fbaa8b739964615284665396a4eb3331f235bb0ea82cf4a6f49bfef073d",
+  "mohex_games_cap": 1000
+}

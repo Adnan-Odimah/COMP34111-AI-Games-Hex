@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hex · Play the agent</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10161a; color: #edf2ef;
+    --red: #ea826d; --blue: #6dd3ec; --muted: #a7b8be; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #213337, #10161a 66%); }
+  main { max-width: 930px; margin: auto; padding: clamp(18px, 4vw, 50px); }
+  header, .controls, .legend { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header { justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(30px, 5vw, 54px); font-weight: 500; letter-spacing: -.04em; }
+  #status { font-weight: 700; font-size: 18px; margin: 0 0 5px; }
+  #detail, .legend { color: var(--muted); margin: 0; font-size: 14px; }
+  button, select { font: inherit; color: inherit; }
+  .controls button, select, #swap { border: 1px solid #4d6269; border-radius: 8px; background: #1d292f; padding: 8px 12px; }
+  button:not(:disabled), select { cursor: pointer; }
+  #swap:disabled { opacity: .45; }
+  .surface { border: 1px solid #3c5056; border-radius: 16px; background: #152126; padding: clamp(8px, 2vw, 24px); }
+  .canvas { padding: 3.5% 4%; }
+  #board { position: relative; aspect-ratio: 16 / 9.815; }
+  .cell { position: absolute; width: 6.18%; height: 11.65%; border: 0; padding: 0; background: #32474e;
+    clip-path: polygon(50% 1%, 97.5% 25%, 97.5% 75%, 50% 99%, 2.5% 75%, 2.5% 25%); }
+  .cell[data-stone="1"] { background: var(--red); color: #361812; }
+  .cell[data-stone="-1"] { background: var(--blue); color: #112c38; }
+  .cell:not(:disabled):hover { background: #698388; }
+  .cell:focus-visible { background: #dfebda; color: #142028; outline: none; }
+  .cell.win { background: #e9e8b3; color: #142028; }
+  .cell span { display: grid; place-items: center; position: absolute; inset: 0; font-weight: 800; font-size: clamp(7px, 1.6vw, 15px); }
+  .goal { position: absolute; z-index: 0; pointer-events: none; border-radius: 8px; opacity: .65; }
+  .goal.red { width: 68.75%; height: 2px; background: var(--red); }
+  .goal.blue { width: 61.4%; height: 2px; background: var(--blue); transform: rotate(60deg); transform-origin: left; }
+  .top { top: -.5%; left: 0; } .bottom { bottom: -.5%; left: 31.25%; }
+  .left { top: 5%; left: -2%; } .right { top: 5%; left: 69.5%; }
+  .legend { justify-content: space-between; padding-top: 10px; }
+  .red-text { color: var(--red); } .blue-text { color: var(--blue); }
+  .round { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; }
+  select:focus-visible, .controls button:focus-visible, #swap:focus-visible { outline: 2px solid #dfebda; outline-offset: 2px; }
+</style>
+<main>
+  <header>
+    <h1>Hex</h1>
+    <div class="controls">
+      <select id="seat" aria-label="Move order"><option value="0">Play first</option><option value="1">Play second</option></select>
+      <button id="reset">New game</button>
+    </div>
+  </header>
+  <section class="surface" aria-label="Play against the Hex agent">
+    <div class="round">
+      <div role="status"><p id="status"></p><p id="detail"></p></div>
+      <button id="swap" disabled>Swap sides</button>
+    </div>
+    <div class="canvas">
+      <div id="board" aria-label="11 by 11 Hex board">
+        <i class="goal red top"></i><i class="goal red bottom"></i>
+        <i class="goal blue left"></i><i class="goal blue right"></i>
+      </div>
+    </div>
+    <div class="legend"><span class="red-text">Red connects top to bottom</span><span class="blue-text">Blue connects left to right</span></div>
+  </section>
+</main>
+<script id="weights" type="text/plain">@@WEIGHTS@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</html>

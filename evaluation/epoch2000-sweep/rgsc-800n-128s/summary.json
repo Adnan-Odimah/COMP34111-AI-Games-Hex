@@ -1,0 +1,17 @@
+{
+  "pairs": 6,
+  "games": 12,
+  "graphara_wins": 6,
+  "graphara_win_rate": 0.5,
+  "opponent": "rgsc",
+  "graphara_nodes_cap": 800,
+  "graphara_time_ms": 0,
+  "swap_enabled": true,
+  "swaps": {
+    "graphara": 4,
+    "rgsc": 5
+  },
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "b09b5fd5969c98a89293893688339477629d2b0b81c7a0a48997fac60393f714",
+  "rgsc_simulations": 128
+}

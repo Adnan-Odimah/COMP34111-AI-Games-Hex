@@ -1,0 +1,284 @@
+{
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "152c2fbaa8b739964615284665396a4eb3331f235bb0ea82cf4a6f49bfef073d",
+  "opponent_name": "mohex",
+  "opening": 51,
+  "opening_notation": "e8",
+  "graphara_seat": "blue",
+  "swap_enabled": true,
+  "seed": 341161,
+  "graphara_nodes_cap": 1600,
+  "mohex_games_cap": 1000,
+  "moves": [
+    {
+      "colour": "red",
+      "cell": 51,
+      "actor": "forced"
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 1604,
+      "value_without_swap": -0.161975,
+      "action": "swap"
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 72
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1603,
+      "cell": 73
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 62
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1602,
+      "cell": 71
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 61
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1601,
+      "cell": 60
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 94
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1601,
+      "cell": 30
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 85
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1603,
+      "cell": 50
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 81
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1605,
+      "cell": 82
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 103
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1602,
+      "cell": 92
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 102
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1602,
+      "cell": 91
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 101
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1601,
+      "cell": 100
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 90
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1602,
+      "cell": 89
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 79
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1603,
+      "cell": 78
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 68
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1603,
+      "cell": 67
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 57
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1604,
+      "cell": 56
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 46
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1605,
+      "cell": 45
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 24
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1606,
+      "cell": 35
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 25
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1605,
+      "cell": 36
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 7
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 1600,
+      "cell": 26
+    },
+    {
+      "actor": "mohex",
+      "colour": "blue",
+      "cell": 16
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 0,
+      "cell": 15
+    }
+  ],
+  "swapped_by": "graphara",
+  "final_filled_board": {
+    "red": [
+      4,
+      15,
+      26,
+      30,
+      35,
+      36,
+      45,
+      50,
+      51,
+      56,
+      60,
+      67,
+      71,
+      73,
+      78,
+      80,
+      82,
+      89,
+      91,
+      92,
+      100,
+      110
+    ],
+    "blue": [
+      5,
+      7,
+      16,
+      24,
+      25,
+      46,
+      55,
+      57,
+      61,
+      62,
+      66,
+      68,
+      70,
+      72,
+      77,
+      79,
+      81,
+      85,
+      88,
+      90,
+      94,
+      99,
+      101,
+      102,
+      103,
+      111,
+      112,
+      113
+    ]
+  },
+  "winner_colour": "red",
+  "winner": "graphara",
+  "seconds": 173.82
+}

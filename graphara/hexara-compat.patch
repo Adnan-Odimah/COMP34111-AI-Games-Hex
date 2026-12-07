@@ -1,0 +1,146 @@
+diff --git a/cpp_hex/CMakeLists.txt b/cpp_hex/CMakeLists.txt
+index 5d8178a..0fdad70 100644
+--- a/cpp_hex/CMakeLists.txt
++++ b/cpp_hex/CMakeLists.txt
+@@ -1,5 +1,5 @@
+-cmake_minimum_required(VERSION 3.0)
+-set(CMAKE_BUILD_TYPE Debug)
++cmake_minimum_required(VERSION 3.16)
++
+ 
+ set (CMAKE_CXX_STANDARD 17)
+ 
+@@ -54,9 +54,7 @@ endif()
+ 
+ include_directories("/usr/local/libtorch/include")
+ include_directories("/usr/local/libtorch")
+-find_package( blaze REQUIRED HINTS ${BLAZE_PATH} )
+-add_library( blaze_target INTERFACE )
+-target_link_libraries( blaze_target INTERFACE blaze::blaze )
++
+ 
+ if (SEARCH_UCT)
+     add_definitions(-DSEARCH_UCT)
+@@ -184,12 +182,12 @@ endif()
+ 
+ list(APPEND CMAKE_PREFIX_PATH "/usr/local/include/libtorch")
+ find_package(Torch REQUIRED)
+-find_package(TorchScatter REQUIRED)
+-find_package(TorchSparse REQUIRED)
++
++
+ 
+ target_compile_features(${PROJECT_NAME} PUBLIC cxx_range_for)
+-target_link_libraries(${PROJECT_NAME} TorchScatter::TorchScatter)
+-target_link_libraries(${PROJECT_NAME} TorchSparse::TorchSparse)
++
++
+ target_link_libraries(${PROJECT_NAME} "${TORCH_LIBRARIES}")
+ if (WITH_CUDA)
+ target_link_libraries(${PROJECT_NAME} CUDA::cusparse)
+diff --git a/cpp_hex/CrazyAra/agents/mctsagent.cpp b/cpp_hex/CrazyAra/agents/mctsagent.cpp
+index 6b3aed2..d2805b0 100644
+--- a/cpp_hex/CrazyAra/agents/mctsagent.cpp
++++ b/cpp_hex/CrazyAra/agents/mctsagent.cpp
+@@ -177,7 +177,7 @@ void MCTSAgent::create_new_root_node(Node_switching_game* state)
+ 	/* node_features.clear(); */
+ 	/* edge_indices.clear(); */
+ 	root_node_to_fill = true;
+-	root_node_batch_idx = net->edge_indices.size(); 
++	root_node_batch_idx = net->node_features.size() - 1; 
+ 
+ 	/* std::vector<torch::jit::IValue> inputs; */
+ 	/* torch::Tensor batch_ptr; */
+diff --git a/cpp_hex/CrazyAra/main/crazyara.cpp b/cpp_hex/CrazyAra/main/crazyara.cpp
+index cdd9a39..8c269d4 100644
+--- a/cpp_hex/CrazyAra/main/crazyara.cpp
++++ b/cpp_hex/CrazyAra/main/crazyara.cpp
+@@ -23,8 +23,6 @@
+  * @author: queensgambit
+  */
+ 
+-#include <torchscatter/scatter.h>
+-#include <torchsparse/sparse.h>
+ #include "options.h"
+ #include "crazyara.h"
+ #include "playmode.h"
+diff --git a/cpp_hex/CrazyAra/main/playmode.cpp b/cpp_hex/CrazyAra/main/playmode.cpp
+index 746009a..697b883 100644
+--- a/cpp_hex/CrazyAra/main/playmode.cpp
++++ b/cpp_hex/CrazyAra/main/playmode.cpp
+@@ -37,6 +37,7 @@ void playmode(MCTSAgent * mctsAgent, RawNetAgent * rawAgent, SearchLimits * sear
+ 			}
+ 			if (use_mcts){
+ 				cout << "Value: " << evalInfo->bestMoveQ[0] << endl;
++				cout << "Nodes: " << evalInfo->nodes << endl;
+ 			}
+ 			else{
+ 				cout << "Value: " << rawAgent->valueOutputs.item<double>() << endl;
+@@ -63,7 +64,7 @@ void playmode(MCTSAgent * mctsAgent, RawNetAgent * rawAgent, SearchLimits * sear
+ 		}
+ 		cout << endl;
+ #endif
+-		if (nexteval){
++		if (nexteval && show){
+ 			vector<string> nodetext(game->graph.num_vertices);
+ 			for (int i=2;i<game->graph.num_vertices;++i){
+ 				ss.str(string());
+@@ -81,7 +82,7 @@ void playmode(MCTSAgent * mctsAgent, RawNetAgent * rawAgent, SearchLimits * sear
+ 		}
+ 		move = -1;
+ 		cout << "readyok" << endl;
+-		std::getline(cin,command);
++		if (!std::getline(cin,command) || command == "quit") return;
+ 		iss = istringstream(command);
+ 		getline(iss,action,' ');
+ 		nexteval = autoeval;
+@@ -107,6 +108,24 @@ void playmode(MCTSAgent * mctsAgent, RawNetAgent * rawAgent, SearchLimits * sear
+ 			sgffile.close();
+ 			hex_size = game->board_size;
+ 		}
++		else if (action == "prune_root"){
++			auto reduced = std::unique_ptr<Node_switching_game>(game->clone());
++			set<int> candidates;
++			for (int vertex = 2; vertex < reduced->graph.num_vertices; ++vertex){
++				candidates.insert(vertex);
++			}
++			reduced->remove_dead_and_captured(candidates);
++			reduced->remove_marked_nodes();
++			if (reduced->who_won() != NOPLAYER){
++				// A virtual connection can decide the graph before the real board is done.
++				cout << "Root_pruning: terminal_fallback" << endl;
++			}
++			else{
++				cout << "Root_pruning: applied" << endl;
++				cout << "Root_pruned_cells: " << game->get_num_actions() - reduced->get_num_actions() << endl;
++				game = std::move(reduced);
++			}
++		}
+ 		else if (action == "mcts") use_mcts=true;
+ 		else if (action == "raw") use_mcts=false;
+ 		else if (action == "switch") game->switch_onturn();
+diff --git a/cpp_hex/CrazyAra/nn_api.cpp b/cpp_hex/CrazyAra/nn_api.cpp
+index 62dd2b6..46b05f4 100644
+--- a/cpp_hex/CrazyAra/nn_api.cpp
++++ b/cpp_hex/CrazyAra/nn_api.cpp
+@@ -12,6 +12,7 @@ NN_api::NN_api(string fname, torch::Device device):
+ 	}
+ 
+ vector<at::Tensor> NN_api::predict(vector<torch::jit::IValue> inputs){
++	torch::NoGradGuard no_grad;
+ 	speedcheck.track_next("nn_predict");
+ 	c10::ivalue::Tuple res = model.forward(inputs).toTupleRef();
+ 	speedcheck.stop_track("nn_predict");
+diff --git a/cpp_hex/CrazyAra/searchthread.cpp b/cpp_hex/CrazyAra/searchthread.cpp
+index 485f3c9..33cbbe8 100644
+--- a/cpp_hex/CrazyAra/searchthread.cpp
++++ b/cpp_hex/CrazyAra/searchthread.cpp
+@@ -211,7 +211,7 @@ Node* SearchThread::get_new_child_to_evaluate(NodeDescription& description)
+ 				}
+ 				net->node_features.push_back(tens[0]);
+ 				speedcheck.stop_track("convert_graph");
+-				batchIdx->add_element(net->node_features.size());
++				batchIdx->add_element(net->node_features.size() - 1);
+ 				/* cout << "Created new node with key: " << nextNode->hash_key() << endl; */
+ 				/* cout << "Num legal actions: " << nextNode->get_legal_actions().size() << endl; */
+ 				/* cout << "Node_features size: " << tens[0].sizes() << endl; */

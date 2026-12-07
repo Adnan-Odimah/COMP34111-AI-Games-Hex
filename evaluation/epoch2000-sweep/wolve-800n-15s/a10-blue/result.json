@@ -1,0 +1,204 @@
+{
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "94f68f0286bc9565114d03b091bb18f5ffbc2a8bdc90bd9abb788907c767a635",
+  "opponent_name": "wolve",
+  "opening": 9,
+  "opening_notation": "a10",
+  "graphara_seat": "blue",
+  "swap_enabled": true,
+  "seed": 341119,
+  "graphara_nodes_cap": 800,
+  "graphara_time_ms": 0,
+  "mohex_games_cap": null,
+  "moves": [
+    {
+      "colour": "red",
+      "cell": 9,
+      "actor": "forced"
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 801,
+      "value_without_swap": 0.244141,
+      "cell": 30
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 29
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 805,
+      "cell": 40
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 49
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 804,
+      "cell": 60
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 50
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 802,
+      "cell": 61
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 51
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 803,
+      "cell": 62
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 53
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 800,
+      "cell": 63
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 64
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 807,
+      "cell": 85
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 74
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 801,
+      "cell": 36
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 84
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 806,
+      "cell": 103
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 105
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 806,
+      "cell": 17
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 42
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 803,
+      "cell": 31
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 39
+    },
+    {
+      "actor": "graphara",
+      "colour": "blue",
+      "nodes": 83,
+      "cell": 0
+    },
+    {
+      "actor": "wolve",
+      "colour": "red",
+      "cell": 94
+    }
+  ],
+  "wolve_time": 15.0,
+  "final_filled_board": {
+    "red": [
+      7,
+      9,
+      18,
+      20,
+      21,
+      29,
+      39,
+      41,
+      42,
+      49,
+      50,
+      51,
+      53,
+      64,
+      74,
+      84,
+      94,
+      105,
+      116
+    ],
+    "blue": [
+      0,
+      8,
+      10,
+      17,
+      19,
+      30,
+      31,
+      32,
+      36,
+      40,
+      43,
+      52,
+      54,
+      60,
+      61,
+      62,
+      63,
+      85,
+      103,
+      104,
+      114,
+      115
+    ]
+  },
+  "winner_colour": "red",
+  "winner": "wolve",
+  "seconds": 298.21
+}

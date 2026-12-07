@@ -1,0 +1,330 @@
+{
+  "model_sha256": "f65624815b17c2ae3d5fb40db52e3b7d36c6a9a4a5366904235083b8ffeba502",
+  "opponent_sha256": "b09b5fd5969c98a89293893688339477629d2b0b81c7a0a48997fac60393f714",
+  "opponent_name": "rgsc",
+  "opening": 37,
+  "opening_notation": "d5",
+  "graphara_seat": "red",
+  "swap_enabled": true,
+  "seed": 341147,
+  "graphara_nodes_cap": 800,
+  "graphara_time_ms": 0,
+  "mohex_games_cap": null,
+  "moves": [
+    {
+      "colour": "red",
+      "cell": 37,
+      "actor": "forced"
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 48
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 804,
+      "cell": 60
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 39
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 806,
+      "cell": 40
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 47
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 801,
+      "cell": 50
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 29
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 803,
+      "cell": 30
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 19
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 20
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 71
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 803,
+      "cell": 70
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 91
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 80
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 102
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 802,
+      "cell": 103
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 82
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 801,
+      "cell": 112
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 101
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 800,
+      "cell": 79
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 100
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 806,
+      "cell": 63
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 84
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 804,
+      "cell": 65
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 96
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 801,
+      "cell": 83
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 93
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 806,
+      "cell": 85
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 62
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 805,
+      "cell": 32
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 53
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 208,
+      "cell": 52
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 95
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 59,
+      "cell": 0
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 57
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 98,
+      "cell": 76
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 7
+    },
+    {
+      "actor": "graphara",
+      "colour": "red",
+      "nodes": 806,
+      "cell": 55
+    },
+    {
+      "actor": "rgsc",
+      "colour": "blue",
+      "cell": 86
+    }
+  ],
+  "rgsc_simulations": 800,
+  "final_filled_board": {
+    "red": [
+      0,
+      9,
+      20,
+      21,
+      30,
+      32,
+      37,
+      40,
+      41,
+      50,
+      52,
+      55,
+      60,
+      63,
+      65,
+      69,
+      70,
+      76,
+      79,
+      80,
+      83,
+      85,
+      103,
+      104,
+      106,
+      107,
+      108,
+      112,
+      113,
+      116
+    ],
+    "blue": [
+      7,
+      8,
+      10,
+      18,
+      19,
+      29,
+      31,
+      39,
+      42,
+      43,
+      47,
+      48,
+      51,
+      53,
+      54,
+      57,
+      58,
+      59,
+      61,
+      62,
+      64,
+      71,
+      72,
+      73,
+      74,
+      75,
+      81,
+      82,
+      84,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      105,
+      109,
+      110,
+      111,
+      114,
+      115,
+      117,
+      118,
+      119,
+      120
+    ]
+  },
+  "winner_colour": "blue",
+  "winner": "rgsc",
+  "seconds": 212.25
+}
